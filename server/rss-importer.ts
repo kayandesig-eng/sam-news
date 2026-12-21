@@ -34,7 +34,7 @@ async function validatePublicHttps(raw: string): Promise<{url:URL; addresses:Arr
 function requestPinned(url:URL, addresses:Array<{address:string;family:number}>):Promise<{status:number;headers:import('node:http').IncomingHttpHeaders;body:string}> {
   return new Promise((resolve,reject)=>{
     const selected=addresses[0]; let settled=false;
-    const req=https.request(url,{method:'GET',headers:{accept:'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9'},servername:url.hostname,lookup:((_hostname:string,_options:unknown,callback:(err:NodeJS.ErrnoException|null,address:string,family:number)=>void)=>callback(null,selected.address,selected.family)) as import('node:dns').LookupFunction},res=>{
+    const req=https.request(url,{method:'GET',headers:{accept:'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9'},servername:url.hostname,lookup: (_hostname, _options, callback) => callback(null, selected.address, selected.family)},res=>{
       const chunks:Buffer[]=[];let size=0;
       res.on('data',(chunk:Buffer)=>{size+=chunk.length;if(size>MAX_BYTES){req.destroy(new Error('حجم الموجز تجاوز 1 ميغابايت.'));return;}chunks.push(chunk);});
       res.on('end',()=>{if(settled)return;settled=true;resolve({status:res.statusCode??0,headers:res.headers,body:Buffer.concat(chunks).toString('utf8')});});
