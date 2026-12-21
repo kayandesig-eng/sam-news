@@ -1,0 +1,42 @@
+name: SAM NEWS validation
+
+on:
+  push:
+    branches:
+      - sam-news-release-06
+    paths:
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'client/**'
+      - 'server/**'
+      - 'drizzle/**'
+      - 'vite.config.*'
+      - 'tsconfig.json'
+      - '.github/workflows/validate-release-06.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sam-news-release-06
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: TypeScript check
+        run: pnpm check
+      - name: Production build
+        run: pnpm build
+      - name: Tests
+        run: pnpm test
