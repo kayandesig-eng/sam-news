@@ -5,7 +5,7 @@ import { ENV } from "./_core/env";
 function getS3Config() {
   const { s3Endpoint, s3Region, s3Bucket, s3AccessKeyId, s3SecretAccessKey, s3PublicBaseUrl } = ENV;
   if (!s3Endpoint || !s3Bucket || !s3AccessKeyId || !s3SecretAccessKey || !s3PublicBaseUrl) return null;
-  return { endpoint: s3Endpoint, region: s3Region, bucket: s3Bucket, accessKeyId: s3AccessKeyId, secretAccessKey: s3SecretAccessKey, publicBaseUrl: s3PublicBaseUrl.replace(/\\/+$/, "") };
+  return { endpoint: s3Endpoint, region: s3Region, bucket: s3Bucket, accessKeyId: s3AccessKeyId, secretAccessKey: s3SecretAccessKey, publicBaseUrl: s3PublicBaseUrl.replace(/\/+$/, "") };
 }
 
 let s3Client: S3Client | null = null;
@@ -22,7 +22,7 @@ function getS3Client() {
 }
 
 function normalizeKey(relKey: string): string {
-  return relKey.replace(/^\\/+/, "").split("/").filter(Boolean).join("/");
+  return relKey.replace(/^\/+/, "").split("/").filter(Boolean).join("/");
 }
 
 function appendHashSuffix(relKey: string): string {
@@ -40,7 +40,7 @@ function getForgeConfig() {
   const forgeUrl = ENV.forgeApiUrl;
   const forgeKey = ENV.forgeApiKey;
   if (!forgeUrl || !forgeKey) throw new Error("Storage config missing: configure S3 storage or legacy Manus storage.");
-  return { forgeUrl: forgeUrl.replace(/\\/+$/, ""), forgeKey };
+  return { forgeUrl: forgeUrl.replace(/\/+$/, ""), forgeKey };
 }
 
 export async function storagePut(
