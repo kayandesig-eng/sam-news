@@ -21,7 +21,8 @@ function createDb(uri: string) {
 }
 let dbInstance: ReturnType<typeof createDb> | null = null;
 export async function getDb() { if (!dbInstance && process.env.DATABASE_URL) { try { dbInstance = createDb(process.env.DATABASE_URL); } catch (e) { console.error("[Database] Failed to connect", e); } } return dbInstance; }
-\n/** Returns a safe readiness result without exposing connection details. */
+
+/** Returns a safe readiness result without exposing connection details. */
 export async function checkDatabase(): Promise<boolean> {
   const db = await getDb();
   if (!db) return false;
