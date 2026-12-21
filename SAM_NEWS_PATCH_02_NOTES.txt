@@ -1,0 +1,15 @@
+SAM NEWS — Patch 02: Admin image picker
+
+Changes:
+- Added a mobile-friendly image file picker to the existing Arabic article editor.
+- Accepts JPEG, PNG and WEBP images up to 8 MB.
+- Uploads through the existing authenticated admin.uploadImage tRPC endpoint.
+- Shows upload progress, success/error feedback, and an image preview.
+- Stores the returned image URL in the article draft; the editor still requires Save story to persist the article.
+- Keeps the manual image URL field as an optional fallback.
+
+Important operational requirements:
+- This uses the project's existing Manus storagePut integration. The hosting environment must have valid MANUS_API_URL and MANUS_API_KEY secrets. If these are missing or invalid, uploads will fail with a storage configuration error.
+- Admin access still requires the authenticated account to have role=admin; the hosting owner configuration (OWNER_OPEN_ID) must be correct.
+- This is a source-code package only. It has NOT been deployed to the live SAM NEWS site and no live upload was performed.
+- No database schema migration is included.
