@@ -1,4 +1,4 @@
-name: SAM NEWS validation
+name: SAM NEWS validation (recheck)
 
 on:
   push:
