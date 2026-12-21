@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "سام نيوز | SAM NEWS",
+  "short_name": "سام نيوز",
+  "description": "بوابة إخبارية عربية مستقلة، مع مصادر واضحة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07152B",
+  "theme_color": "#07152B",
+  "categories": ["news"],
+  "icons": [
+    {"src": "/manus-storage/public/sam-news-icon-192_1d35739e.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/manus-storage/public/sam-news-icon-512_4b77f86f.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/manus-storage/public/sam-news-icon-512_4b77f86f.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

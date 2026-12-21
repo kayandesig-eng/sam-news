@@ -1,0 +1,64 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "سام نيوز | الصفحة الرئيسية"
+    },
+    {
+      "path": "/news/:section",
+      "title": "أخبار القسم | سام نيوز"
+    },
+    {
+      "path": "/news/:section/:subcategory",
+      "title": "أخبار فرع القسم | سام نيوز"
+    },
+    {
+      "path": "/article/:slug",
+      "title": "المقال | سام نيوز"
+    },
+    {
+      "path": "/tag/:tag",
+      "title": "وسم الأخبار | سام نيوز"
+    },
+    {
+      "path": "/search",
+      "title": "البحث في سام نيوز"
+    },
+    {
+      "path": "/about",
+      "title": "عن سام نيوز"
+    },
+    {
+      "path": "/contact",
+      "title": "تواصل مع سام نيوز"
+    },
+    {
+      "path": "/admin",
+      "title": "إدارة سام نيوز"
+    },
+    {
+      "path": "/admin/articles",
+      "title": "المقالات | إدارة سام نيوز"
+    },
+    {
+      "path": "/admin/sources",
+      "title": "المصادر | إدارة سام نيوز"
+    },
+    {
+      "path": "/admin/moderation",
+      "title": "الإشراف | إدارة سام نيوز"
+    },
+    {
+      "path": "/admin/settings",
+      "title": "الإعدادات | إدارة سام نيوز"
+    },
+    {
+      "path": "/unsubscribe",
+      "title": "إلغاء الاشتراك | سام نيوز"
+    },
+    {
+      "path": "/offline.html",
+      "title": "غير متصل | سام نيوز"
+    }
+  ]
+}
