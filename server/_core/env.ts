@@ -4,7 +4,6 @@ export const ENV = {
   get cookieSecret() { return process.env.MANUS_JWT_SECRET ?? ""; },
   get databaseUrl() { return process.env.DATABASE_URL ?? ""; },
   get oAuthServerUrl() { return process.env.MANUS_OAUTH_API_URL ?? ""; },
-  // Preserve the legacy hint when supplied; otherwise roles remain application data.
   get ownerOpenId() { return process.env.OWNER_OPEN_ID ?? ""; },
   get isProduction() { return process.env.NODE_ENV === "production"; },
   get forgeApiUrl() { return process.env.MANUS_API_URL ?? ""; },
@@ -15,4 +14,9 @@ export const ENV = {
   get s3AccessKeyId() { return process.env.S3_ACCESS_KEY_ID ?? ""; },
   get s3SecretAccessKey() { return process.env.S3_SECRET_ACCESS_KEY ?? ""; },
   get s3PublicBaseUrl() { return process.env.S3_PUBLIC_BASE_URL ?? ""; },
+  get githubClientId() { return process.env.GITHUB_CLIENT_ID ?? ""; },
+  get githubClientSecret() { return process.env.GITHUB_CLIENT_SECRET ?? ""; },
+  get githubCallbackUrl() { return process.env.GITHUB_CALLBACK_URL ?? ""; },
+  get adminGithubId() { return process.env.ADMIN_GITHUB_ID ?? ""; },
+  get githubSessionSecret() { return process.env.GITHUB_SESSION_SECRET ?? ""; },
 };
