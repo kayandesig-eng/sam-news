@@ -21,7 +21,7 @@ const sourceNames = ["الجزيرة","العربية","عدن المستقلة"
 
 export const appRouter = router({
   system:systemRouter,
-  auth:router({me:publicProcedure.query(opts=>opts.ctx.user),logout:publicProcedure.mutation(({ctx})=>{const opts=getSessionCookieOptions(ctx.req);ctx.res.clearCookie(COOKIE_NAME,{...opts,maxAge:-1});return{success:true} as const;})}),
+  auth:router({me:publicProcedure.query(opts=>opts.ctx.user),logout:publicProcedure.mutation(({ctx})=>{const opts=getSessionCookieOptions(ctx.req);ctx.res.clearCookie(COOKIE_NAME,{...opts,maxAge:-1});ctx.res.clearCookie("sam_admin_session",{httpOnly:true,secure:true,sameSite:"lax",path:"/",maxAge:0});return{success:true} as const;})}),
   site:router({socials:publicProcedure.query(async()=>({facebook:await db.getSetting("socialFacebook"),tikTok:await db.getSetting("socialTikTok"),x:await db.getSetting("socialX")}))}),
   stories:router({
     list:publicProcedure.input(z.object({section:z.string().optional(),subcategory:z.string().optional(),tag:z.string().optional(),search:z.string().optional(),limit:z.number().int().min(1).max(60).optional()}).optional()).query(({input})=>db.listArticles(input??{})),
