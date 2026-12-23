@@ -263,7 +263,7 @@ class SDKServer {
     const githubSession = cookies.get("sam_admin_session");
     if (githubSession) {
       try {
-        if (!ENV.githubSessionSecret || !/^\\d+$/.test(ENV.adminGithubId)) throw new Error("GitHub admin auth is not configured");
+        if (!ENV.githubSessionSecret || !/^\d+$/.test(ENV.adminGithubId)) throw new Error("GitHub admin auth is not configured");
         const { payload } = await jwtVerify(githubSession, new TextEncoder().encode(ENV.githubSessionSecret), { algorithms: ["HS256"] });
         const githubId = payload.githubId;
         const openId = payload.openId;
