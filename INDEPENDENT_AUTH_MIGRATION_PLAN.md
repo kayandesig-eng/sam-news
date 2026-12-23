@@ -19,14 +19,15 @@
 
 ## Recommended independent design
 
-Use a local, server-side administrator identity and session system for the independent deployment, while retaining legacy user records for audit/history. Do not attempt to emulate Manus OAuth or fabricate old Manus identities.
+Use a local, server-side administrator identity and email one-time-code (OTP) flow for the independent deployment, while retaining legacy user records for audit/history. This matches the owner's selected sign-in method: a short-lived code sent to the verified owner mailbox, not a password and not a fixed code in source control.
 
-- Add a dedicated admin-credential record (or securely provisioned environment secret) separate from the public `users` table.
-- Verify passwords using Node's built-in `crypto.scrypt` with per-password random salts and constant-time comparison; apply strict rate limits and generic failure messages.
-- Issue opaque, random session tokens; store only token hashes in a dedicated sessions table; set an HttpOnly, Secure, SameSite=Lax cookie; rotate and revoke sessions on login/logout/password change.
-- Protect login with CSRF/origin checks, rate limiting, audit logging, and an optional TOTP second factor before enabling production use.
+- Allow only the preconfigured owner address (`ADMIN_EMAIL`, configured privately in Railway) to request a code. Do not promote users or grant access merely because someone submits that address.
+- Generate a cryptographically random six-digit code with Node `crypto`; store only an HMAC/hash of it, bind it to the normalized email and purpose, and enforce a short expiry, single use, resend cooldown, and attempt limit.
+- Deliver the code through the existing Resend integration (`RESEND_API_KEY`, `MAIL_FROM`). Return a generic response so the endpoint does not disclose whether an address is authorized; never log or return the code.
+- On successful verification, issue a high-entropy opaque session token, store only its hash in a dedicated session table, and set an HttpOnly, Secure, SameSite=Lax cookie. Support expiry, logout/revocation, and rotation.
+- Protect OTP endpoints with origin/CSRF checks, per-IP and per-address rate limits, and audit events that never include codes or tokens.
 - Keep all admin API authorization on the server. The browser may display/hide controls, but that is never the security boundary.
-- Preserve the existing admin account and its role. During cutover, explicitly map the verified site owner to the new admin identity; do not infer ownership from an unverified email address.
+- Preserve existing `users` rows and roles. Link the new verified owner identity to the existing administrator record only through an explicit one-time server-side provisioning step; do not infer or rewrite legacy `openId` values.
 - Public reader interactions remain anonymous as they are today; they do not need a login account.
 
 ## Safe implementation sequence
