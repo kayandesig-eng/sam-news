@@ -36,3 +36,11 @@
 ## تنبيه
 
 GitHub يحفظ الشيفرة. تشغيل الخادم وقاعدة البيانات والتخزين يحتاج خدمات استضافة منفصلة. هذا الفرع لا ينشر الموقع تلقائياً ولا ينقل بيانات Manus.
+
+
+## GitHub OAuth administrator sign-in (staging branch)
+
+- The staging branch now contains a GitHub OAuth authorization route and callback at `/api/auth/github` and `/api/auth/github/callback`.
+- The sole configured administrator is GitHub numeric ID `323371272`; authorization does not rely on username or email.
+- Required private Railway variables are documented in `INDEPENDENT_AUTH_MIGRATION_PLAN.md`.
+- This is implementation work on the staging branch only. It is not yet production-ready: configure Railway variables, deploy the branch, and pass login-denial/session/logout/admin tests and CI before merging or switching production.
