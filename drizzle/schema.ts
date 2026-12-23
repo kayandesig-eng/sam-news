@@ -76,3 +76,26 @@ export const sourceImportRuns = mysqlTable("source_import_runs", {
   message: varchar("message", { length: 1000 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 }, (t) => [index("source_import_history").on(t.sourceId, t.createdAt)]);
+
+/**
+ * Independent owner sign-in challenge storage.
+ * Only code/session hashes are persisted; raw OTPs and bearer tokens are never stored.
+ */
+export const adminLoginCodes = mysqlTable("admin_login_codes", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull(),
+  codeHash: varchar("codeHash", { length: 64 }).notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  attempts: int("attempts").default(0).notNull(),
+  consumedAt: timestamp("consumedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (t) => [index("admin_login_code_email_created").on(t.email, t.createdAt)]);
+
+export const adminSessions = mysqlTable("admin_sessions", {
+  id: int("id").autoincrement().primaryKey(),
+  tokenHash: varchar("tokenHash", { length: 64 }).notNull().unique(),
+  email: varchar("email", { length: 320 }).notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  revokedAt: timestamp("revokedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (t) => [index("admin_session_email_expiry").on(t.email, t.expiresAt)]);
