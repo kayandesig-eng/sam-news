@@ -258,8 +258,27 @@ class SDKServer {
   }
 
   async authenticateRequest(req: Request): Promise<AuthenticatedUser> {
-    // 1. Prefer the session cookie (regular OAuth login).
+    // Independent administrator session: accept only the configured GitHub numeric ID.
     const cookies = this.parseCookies(req.headers.cookie);
+    const githubSession = cookies.get("sam_admin_session");
+    if (githubSession) {
+      try {
+        if (!ENV.githubSessionSecret || !/^\\d+$/.test(ENV.adminGithubId)) throw new Error("GitHub admin auth is not configured");
+        const { payload } = await jwtVerify(githubSession, new TextEncoder().encode(ENV.githubSessionSecret), { algorithms: ["HS256"] });
+        const githubId = payload.githubId;
+        const openId = payload.openId;
+        if (typeof githubId !== "string" || githubId !== ENV.adminGithubId || typeof openId !== "string" || openId !== "github:" + ENV.adminGithubId) throw new Error("GitHub session identity mismatch");
+        const githubUser = await db.getUserByOpenId(openId);
+        if (!githubUser || githubUser.role !== "admin") throw new Error("GitHub admin record missing");
+        await db.upsertUser({ openId, lastSignedIn: new Date() });
+        return githubUser;
+      } catch (error) {
+        console.warn("[Auth] GitHub admin session rejected:", error instanceof Error ? error.message : "unknown");
+        throw ForbiddenError("Invalid GitHub administrator session");
+      }
+    }
+
+    // Legacy Manus session fallback is retained during staging verification.
     let sessionToken = cookies.get(COOKIE_NAME);
     if (!sessionToken && req.path.startsWith("/api/scheduled/")) {
       const ticket = cookies.get("app_session_id");
